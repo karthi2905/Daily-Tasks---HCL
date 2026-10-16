@@ -1,0 +1,21 @@
+# Build & compilation outputs
+out/
+bin/
+target/
+*.class
+
+# IDE & Editor metadata
+.idea/
+*.iml
+.vscode/
+.settings/
+.classpath
+.project
+
+# OS temporary files
+Thumbs.db
+.DS_Store
+*.tmp
+
+# Preserve GC experiment log
+!results/gc-log/gc.log

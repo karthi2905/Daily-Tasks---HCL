@@ -15,6 +15,15 @@ Repository to track daily learning, assessments, and tasks during the HCL traini
 | **Day 07** | Core Java Assessment: Library Waitlist — Collections & Performance Analysis | [Day-07/library-waitlist](./Day-07/library-waitlist) | Completed |
 | **Day 08** | Core Java Assessment: Employee Directory — Collections & Object Contracts | [Day-08/employee-directory](./Day-08/employee-directory) | Completed |
 | **Day 09** | Core Java Assessment: Generic Toolkit — Generics, File I/O & Resource Management | [Day-09/generic-toolkit](./Day-09/generic-toolkit) | Completed |
+| **Day 10** | Core Java Assessment: JVM Memory Lab — Stack, Heap, GC, Strings & Integer Cache | [Day-10/jvm-memory-lab](./Day-10/jvm-memory-lab) | Completed |
+
+### Day 10 Overview: JVM Memory Lab, Stack, Heap, GC, Strings & Integer Cache
+A comprehensive **Core Java runtime architecture and diagnostic lab** exploring the HotSpot JVM execution engine:
+- **Call Stack Frame Sizing (`-Xss`)**: Empirical analysis of recursion limits, stack frame sizes (primitives vs references), and OS guard page boundary detection before `StackOverflowError`.
+- **Heap Space Exhaustion & Payload Efficiency (`-Xms16m -Xmx64m`)**: Measurement of retained payload capacity (~31 MiB) versus G1 GC data structures and object header overhead before catching `OutOfMemoryError`.
+- **String Complexity ($O(N^2)$ vs $O(N)$)**: Microbenchmark quantifying the CPU and GC allocation overhead of immutable `String +=` concatenation versus mutable `StringBuilder`.
+- **Garbage Collection Telemetry (`-Xlog:gc*`)**: Unified JVM logging capturing G1 Young Generation pause phases, concurrent marking, and Eden/Survivor/Tenured generational transitions.
+- **Integer Cache Flyweight Pattern**: Verification of the JLS §5.1.7 caching range (-128 to 127) for boxed primitives and demonstration of reference equality (`==`) pitfalls.
 
 ### Day 09 Overview: Generic Toolkit, Generics, File I/O & Resource Management
 A comprehensive **Core Java Generics, File I/O, and Resource Lifecycle task**:
