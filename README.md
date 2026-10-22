@@ -16,8 +16,33 @@ Repository to track daily learning, assessments, and tasks during the HCL traini
 | **Day 08** | Core Java Assessment: Employee Directory — Collections & Object Contracts | [Day-08/employee-directory](./Day-08/employee-directory) | Completed |
 | **Day 09** | Core Java Assessment: Generic Toolkit — Generics, File I/O & Resource Management | [Day-09/generic-toolkit](./Day-09/generic-toolkit) | Completed |
 | **Day 10** | Core Java Assessment: JVM Memory Lab — Stack, Heap, GC, Strings & Integer Cache | [Day-10/jvm-memory-lab](./Day-10/jvm-memory-lab) | Completed |
+| **Day 11** | Core Java Assessment: Prompt & Review Drill — Student Model & Service Hardening | [Day-11/prompt-review-drill](./Day-11/prompt-review-drill) | Completed |
+| **Day 12** | Core Java Assessment: A1 Practical — TechNova Resource & Room Booking System (`BookMg`) | [Day-12/resource-booking-a1](./Day-12/resource-booking-a1) | Completed |
+| **Day 13** | Core Java Assessment: Product Filter Engine — Composed Predicates & Method References | [Day-13/product-filter-engine](./Day-13/product-filter-engine) | Completed |
 
-### Day 10 Overview: JVM Memory Lab, Stack, Heap, GC, Strings & Integer Cache
+### Day 13 Overview: Product Filter Engine, Composed Predicates & Method References
+A comprehensive **Core Java Functional Programming task** demonstrating modular filter engines:
+- **Composed Predicates (`Predicate<Product>`)**: Parameterized filter factories composed via short-circuiting logical operations (`.and()`, `.or()`, `.negate()`) with mathematical price range validation ($min \le max$).
+- **Transformation Pipelines (`Function<T, R>`)**: Chained multi-stage pipelines (`Product` $\to$ normalized name $\to$ brand display badge $\to$ catalog SKU) using `Function.andThen()`.
+- **Decoupled Consumers & On-Demand Suppliers**: Decoupling output presentation (`Consumer<Product>`) from filtering logic, and on-demand mock catalog generation (`Supplier<List<Product>>`).
+- **Method References**: Rigorous refactoring of eligible lambdas to idiomatic method references (`Product::isInStock`, `Product::getName`, `System.out::println`, `Product::toString`), backed by an equivalence audit table.
+
+### Day 12 Overview: A1 Core Java Practical — Resource & Room Booking System (`BookMg`)
+The benchmark **Assessment 1 — Core Java Checkpoint practical** implementing the two core business flows of the student's allocated project (`BookMg`):
+- **Core Flow 1 (Search & Conflict Prevention)**: Dynamic multi-criteria availability search, calculation of duration, and strict half-open time interval intersection algorithm ($S_{new} < E_{old} \land E_{new} > S_{old}$) throwing checked `BookingConflictException` on collision.
+- **Core Flow 2 (Restricted Resource Approval Queue)**: Automatic status assignment (`PENDING_APPROVAL`) for restricted facilities, priority routing into a `PriorityQueue<ApprovalRequest>` ordered by priority tier (`URGENT` $\to$ `HIGH` $\to$ `NORMAL`), and Role-Based Access Control (RBAC) throwing `UnauthorizedApprovalException` for unprivileged users.
+- **Rubric Compliance (100/100 Marks)**: Class hierarchy (`BaseEntity` $\to$ `Resource` $\to$ `MeetingRoom`, `LabFacility`), interface (`BookableResource`), checked & unchecked exceptions, deliberate collections usage (`List`, `Set`, `Map`, `Queue`, `TreeMap`), generic repository with bounded wildcards (`Repository<T, ID>`), memory awareness, and AI Copilot interval-bug code review.
+
+### Day 11 Overview: Prompt & Review Drill, Student Model & Service Hardening
+A comprehensive **Prompt Engineering and Enterprise Code Review drill**:
+- **Prompt Engineering Comparison**: Comparative analysis of an underspecified vague prompt (*"Create a Student class in Java"*) versus an explicit, production-grade prompt, evaluating encapsulation, fail-fast boundary validation, identity contracts, and PII masking.
+- **6-Defect Service Remediation**: Diagnosis, test reproduction, and resolution of 6 distinct architectural flaws in `StudentService`:
+  1. Leaked mutable collection view in `getAllStudents()` $\to$ resolved via `Collections.unmodifiableList()`.
+  2. Silent duplicate ID overwrites $\to$ resolved via fail-fast `IllegalArgumentException`.
+  3. Unhandled null arguments $\to$ resolved via `Objects.requireNonNull()`.
+  4. Silent upserts on `updateStudent()` $\to$ resolved via strict existence assertion throwing `NoSuchElementException`.
+  5. Unchecked null updates $\to$ resolved via precondition assertions.
+  6. Fragile null returns on lookups $\to$ resolved via type-safe `Optional<Student>`.
 A comprehensive **Core Java runtime architecture and diagnostic lab** exploring the HotSpot JVM execution engine:
 - **Call Stack Frame Sizing (`-Xss`)**: Empirical analysis of recursion limits, stack frame sizes (primitives vs references), and OS guard page boundary detection before `StackOverflowError`.
 - **Heap Space Exhaustion & Payload Efficiency (`-Xms16m -Xmx64m`)**: Measurement of retained payload capacity (~31 MiB) versus G1 GC data structures and object header overhead before catching `OutOfMemoryError`.
