@@ -19,6 +19,16 @@ Repository to track daily learning, assessments, and tasks during the HCL traini
 | **Day 11** | Core Java Assessment: Prompt & Review Drill — Student Model & Service Hardening | [Day-11/prompt-review-drill](./Day-11/prompt-review-drill) | Completed |
 | **Day 12** | Core Java Assessment: A1 Practical — TechNova Resource & Room Booking System (`BookMg`) | [Day-12/resource-booking-a1](./Day-12/resource-booking-a1) | Completed |
 | **Day 13** | Core Java Assessment: Product Filter Engine — Composed Predicates & Method References | [Day-13/product-filter-engine](./Day-13/product-filter-engine) | Completed |
+| **Day 14** | Core Java Assessment: Sales Analytics — Streams, Collectors & Parallel Benchmark | [Day-14/sales-analytics](./Day-14/sales-analytics) | Completed |
+
+### Day 14 Overview: Sales Analytics, Streams, Collectors & Parallel Benchmark
+A comprehensive **Core Java Streams & Parallel Processing task** analyzing 1,000 deterministic enterprise sales orders:
+- **Revenue by Category (`groupingBy` + `summingDouble`)**: Aggregates order totals per product category and sorts categories descending by revenue.
+- **Top 3 Customers**: Groups orders by customer, sums cumulative spend, and extracts the top 3 accounts using comparator sorting and `.limit(3)`.
+- **Orders Partitioned by Status (`partitioningBy`)**: Separates completed vs. non-completed orders (`Map<Boolean, List<Order>>`) alongside full status counts.
+- **Average Basket Size**: Computes both average order monetary value (`averagingDouble`) and average units per order (`averagingInt`).
+- **Comma-Joined Product List**: Produces a deduplicated, alphabetically sorted product catalog string via `Collectors.joining(", ")`.
+- **Sequential vs. Parallel CPU-Heavy `map` Benchmark**: Measures a stateless trigonometric/math transformation across 1,000 orders with JIT warmup, achieving a **7.88x speedup** (`237.46 ms` sequential vs `30.14 ms` parallel on 16 cores) with identical checksums.
 
 ### Day 13 Overview: Product Filter Engine, Composed Predicates & Method References
 A comprehensive **Core Java Functional Programming task** demonstrating modular filter engines:
