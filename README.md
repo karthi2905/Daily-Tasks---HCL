@@ -20,6 +20,14 @@ Repository to track daily learning, assessments, and tasks during the HCL traini
 | **Day 12** | Core Java Assessment: A1 Practical — TechNova Resource & Room Booking System (`BookMg`) | [Day-12/resource-booking-a1](./Day-12/resource-booking-a1) | Completed |
 | **Day 13** | Core Java Assessment: Product Filter Engine — Composed Predicates & Method References | [Day-13/product-filter-engine](./Day-13/product-filter-engine) | Completed |
 | **Day 14** | Core Java Assessment: Sales Analytics — Streams, Collectors & Parallel Benchmark | [Day-14/sales-analytics](./Day-14/sales-analytics) | Completed |
+| **Day 15** | Core Java Assessment: Subscription Calculator (`java.time`) & `Optional` Lookup Refactoring | [Day-15/subscription-calculator](./Day-15/subscription-calculator) | Completed |
+
+### Day 15 Overview: Subscription Calculator (`java.time` & `Optional` Lookup Refactoring)
+A comprehensive **Modern Java Date/Time & Null-Safety task** managing subscription lifecycles and lookup hardening:
+- **Expiry Dates, Days Remaining & Grace Periods (`java.time`)**: Uses `ZonedDateTime`, `ChronoUnit.DAYS`, and `Duration` to compute calendar-accurate expiry dates (including month-end clamping such as `Jan 31 + 1 month` $\to$ `Feb 28`), remaining days, grace-period windows, and lifecycle statuses (`ACTIVE`, `EXPIRING_SOON`, `IN_GRACE_PERIOD`, `EXPIRED`).
+- **IST $\leftrightarrow$ UTC Conversions**: Converts seamlessly between `Asia/Kolkata` (`IST`, `+05:30`) and `ZoneOffset.UTC` via `withZoneSameInstant()`, preserving the exact `Instant` across midnight date rollovers (e.g., `2026-02-20 02:15 IST` $\to$ `2026-02-19 20:45 Z`).
+- **`Optional` Lookup Refactoring & Custom Exception**: Replaces a null-returning `LegacyNullLookupService` with `SubscriptionLookupService` returning `Optional<Subscription>` / `Optional<SubscriptionSummary>` and failing fast via `.orElseThrow(() -> new SubscriptionNotFoundException(...))`.
+- **Unit Verification**: Backed by 8 JUnit 5 tests in `SubscriptionCalculatorTest` verifying month-end clamping, grace status transitions, IST/UTC round-trips, and custom exception handling.
 
 ### Day 14 Overview: Sales Analytics, Streams, Collectors & Parallel Benchmark
 A comprehensive **Core Java Streams & Parallel Processing task** analyzing 1,000 deterministic enterprise sales orders:
