@@ -21,6 +21,13 @@ Repository to track daily learning, assessments, and tasks during the HCL traini
 | **Day 13** | Core Java Assessment: Product Filter Engine — Composed Predicates & Method References | [Day-13/product-filter-engine](./Day-13/product-filter-engine) | Completed |
 | **Day 14** | Core Java Assessment: Sales Analytics — Streams, Collectors & Parallel Benchmark | [Day-14/sales-analytics](./Day-14/sales-analytics) | Completed |
 | **Day 15** | Core Java Assessment: Subscription Calculator (`java.time`) & `Optional` Lookup Refactoring | [Day-15/subscription-calculator](./Day-15/subscription-calculator) | Completed |
+| **Day 16** | Core Java Assessment: Price Aggregator (`ExecutorService`, `CompletableFuture.allOf` & `exceptionally`) | [Day-16/price-aggregator](./Day-16/price-aggregator) | Completed |
+
+### Day 16 Overview: Price Aggregator (`ExecutorService`, `CompletableFuture.allOf` & `exceptionally`)
+A **Concurrent Java & Async Fault-Tolerance task** querying 3 simulated slow suppliers (1.2–1.8 s latency) and comparing execution models:
+- **Sequential vs. Concurrent Aggregation**: Compares sequential blocking calls (`4508 ms`) against `ExecutorService` + `Callable<PriceQuote>` (`1810 ms`, **2.49x speedup**) and `CompletableFuture.allOf` (`1812 ms`, **2.49x speedup**).
+- **Resilient Failure Handling (`exceptionally`)**: Simulates `GammaSupply` failing with `SupplierTimeoutException` after 1.3 s and recovers via `.exceptionally(...)` into a fallback `PriceQuote`, returning the best valid offer (`BetaTech` at \$1189.50) in `1501 ms`.
+- **Unit Verification**: Backed by 5 JUnit 5 tests in `PriceAggregatorTest` validating speedup, identical best-quote selection, exception propagation, and `.exceptionally` fallback recovery.
 
 ### Day 15 Overview: Subscription Calculator (`java.time` & `Optional` Lookup Refactoring)
 A comprehensive **Modern Java Date/Time & Null-Safety task** managing subscription lifecycles and lookup hardening:
