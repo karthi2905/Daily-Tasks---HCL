@@ -22,6 +22,14 @@ Repository to track daily learning, assessments, and tasks during the HCL traini
 | **Day 14** | Core Java Assessment: Sales Analytics — Streams, Collectors & Parallel Benchmark | [Day-14/sales-analytics](./Day-14/sales-analytics) | Completed |
 | **Day 15** | Core Java Assessment: Subscription Calculator (`java.time`) & `Optional` Lookup Refactoring | [Day-15/subscription-calculator](./Day-15/subscription-calculator) | Completed |
 | **Day 16** | Core Java Assessment: Price Aggregator (`ExecutorService`, `CompletableFuture.allOf` & `exceptionally`) | [Day-16/price-aggregator](./Day-16/price-aggregator) | Completed |
+| **Day 17** | Core Java Assessment: Shape & Invoice Lab (Sealed `Shape`, Pattern `switch`, Text Blocks, `List.of` & `strip`/`isBlank`) | [Day-17/shape-invoice-lab](./Day-17/shape-invoice-lab) | Completed |
+
+### Day 17 Overview: Shape & Invoice Lab (Sealed Types, Pattern `switch`, Text Blocks & `List.of`)
+A **Modern Java 21 Language & Immutability task** combining algebraic data types, string sanitization, and immutable collections:
+- **Sealed Hierarchy & Exhaustive Pattern `switch`**: Defines `sealed interface Shape permits Circle, Rectangle, Triangle` (immutable records) and computes area and descriptions using Java 21 record-pattern `switch` expressions with compile-time exhaustiveness.
+- **Text-Block Invoice Email**: Generates an itemized fabrication invoice email via a multi-line Java Text Block (`""" ... """`) and `.formatted(...)`.
+- **Immutable `List.of` & Unicode-Aware Input Cleaning**: Demonstrates `UnsupportedOperationException` on `List.of(...)` mutation attempts and cleans user input (including Unicode whitespace like `\u2003`) via `String.strip()` and `String.isBlank()`.
+- **Unit Verification**: Backed by 5 JUnit 5 tests in `ShapeInvoiceTest` verifying area calculations, dimension guards, `UnsupportedOperationException`, input cleaning, and email rendering.
 
 ### Day 16 Overview: Price Aggregator (`ExecutorService`, `CompletableFuture.allOf` & `exceptionally`)
 A **Concurrent Java & Async Fault-Tolerance task** querying 3 simulated slow suppliers (1.2–1.8 s latency) and comparing execution models:
