@@ -23,6 +23,13 @@ Repository to track daily learning, assessments, and tasks during the HCL traini
 | **Day 15** | Core Java Assessment: Subscription Calculator (`java.time`) & `Optional` Lookup Refactoring | [Day-15/subscription-calculator](./Day-15/subscription-calculator) | Completed |
 | **Day 16** | Core Java Assessment: Price Aggregator (`ExecutorService`, `CompletableFuture.allOf` & `exceptionally`) | [Day-16/price-aggregator](./Day-16/price-aggregator) | Completed |
 | **Day 17** | Core Java Assessment: Shape & Invoice Lab (Sealed `Shape`, Pattern `switch`, Text Blocks, `List.of` & `strip`/`isBlank`) | [Day-17/shape-invoice-lab](./Day-17/shape-invoice-lab) | Completed |
+| **Day 18** | Database Design: Normalisation Workshop (`college_registrations` UNF $\to$ 3NF, ER Diagram & H2 SQL Verification) | [Day-18/normalisation-workshop](./Day-18/normalisation-workshop) | Completed |
+
+### Day 18 Overview: Normalisation Workshop (`college_registrations` $\to$ 3NF & ER Diagram)
+A **Relational Database Design & SQL Verification task** normalising a flat `college_registrations` spreadsheet (`student`, `courses`, `faculty`, `fees` in one row) through **1NF**, **2NF**, and **3NF**:
+- **Step-by-Step Normalisation (`UNF` $\to$ `1NF` $\to$ `2NF` $\to$ `3NF`)**: Eliminates repeating comma-separated course/faculty/fee groups (1NF), removes partial dependencies on composite keys (2NF), and resolves transitive dependencies (`student -> dept_code -> dept_name` and `course -> faculty_id -> faculty_name, faculty_office`) into **7 3NF tables** (`departments`, `students`, `faculty`, `courses`, `registrations`, `registration_courses`, `fee_payments`).
+- **ER Diagram**: Documented in both Mermaid `erDiagram` and ASCII formats detailing PKs, FKs, `1:N` links, and `M:N` resolution via `registration_courses`.
+- **H2 SQL & JUnit 5 Verification**: Loads `schema_3nf.sql` and `seed_3nf.sql` into H2, proving lossless-join reconstruction of all 10 enrollment rows (`142,000.00` total fees), single-row updates, and FK/UNIQUE enforcement across 4 passing JUnit 5 tests.
 
 ### Day 17 Overview: Shape & Invoice Lab (Sealed Types, Pattern `switch`, Text Blocks & `List.of`)
 A **Modern Java 21 Language & Immutability task** combining algebraic data types, string sanitization, and immutable collections:
