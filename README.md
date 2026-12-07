@@ -24,6 +24,14 @@ Repository to track daily learning, assessments, and tasks during the HCL traini
 | **Day 16** | Core Java Assessment: Price Aggregator (`ExecutorService`, `CompletableFuture.allOf` & `exceptionally`) | [Day-16/price-aggregator](./Day-16/price-aggregator) | Completed |
 | **Day 17** | Core Java Assessment: Shape & Invoice Lab (Sealed `Shape`, Pattern `switch`, Text Blocks, `List.of` & `strip`/`isBlank`) | [Day-17/shape-invoice-lab](./Day-17/shape-invoice-lab) | Completed |
 | **Day 18** | Database Design: Normalisation Workshop (`college_registrations` UNF $\to$ 3NF, ER Diagram & H2 SQL Verification) | [Day-18/normalisation-workshop](./Day-18/normalisation-workshop) | Completed |
+| **Day 19** | MySQL Lab: `employees`/`departments` (30 Rows, 12 Filtering/Sorting Queries & Safe Transactions) | [Day-19/mysql-employees-lab](./Day-19/mysql-employees-lab) | Completed |
+
+### Day 19 Overview: MySQL Employees & Departments Lab
+A **MySQL Relational Querying & Safe Transaction task** verified via H2 `MODE=MySQL` and JUnit 5:
+- **Schema & 30-Row Dataset**: Models `departments` (`5` rows) and `employees` (`30` rows, `emp_id` `101`–`130`) with PKs, unique email constraints, `dept_id` FK, and self-referencing `manager_id` FK.
+- **12 Filtering & Sorting Questions**: Covers `BETWEEN` (salary & hire dates), `LIKE`/`NOT LIKE` (`'A%'`, `'%Engineer%'`), `IN`/`NOT IN`, `IS NULL`, compound `AND`/`OR`, `DISTINCT`, `ORDER BY` + `LIMIT 5`, and `GROUP BY` + `HAVING COUNT >= 5`.
+- **Safe Transaction Practice**: Demonstrates `SELECT` pre-checks, `START TRANSACTION` + `ROLLBACK` recovery from broad updates, `SAVEPOINT` + `ROLLBACK TO SAVEPOINT`, and `COMMIT` persistence.
+- **Verification**: Backed by 3 JUnit 5 tests (`EmployeeSqlLabTest`) verifying row counts, query results, and transaction state invariants, plus [sample-output.png](./Day-19/mysql-employees-lab/sample-output.png).
 
 ### Day 18 Overview: Normalisation Workshop (`college_registrations` $\to$ 3NF & ER Diagram)
 A **Relational Database Design & SQL Verification task** normalising a flat `college_registrations` spreadsheet (`student`, `courses`, `faculty`, `fees` in one row) through **1NF**, **2NF**, and **3NF**:
