@@ -25,6 +25,13 @@ Repository to track daily learning, assessments, and tasks during the HCL traini
 | **Day 17** | Core Java Assessment: Shape & Invoice Lab (Sealed `Shape`, Pattern `switch`, Text Blocks, `List.of` & `strip`/`isBlank`) | [Day-17/shape-invoice-lab](./Day-17/shape-invoice-lab) | Completed |
 | **Day 18** | Database Design: Normalisation Workshop (`college_registrations` UNF $\to$ 3NF, ER Diagram & H2 SQL Verification) | [Day-18/normalisation-workshop](./Day-18/normalisation-workshop) | Completed |
 | **Day 19** | MySQL Lab: `employees`/`departments` (30 Rows, 12 Filtering/Sorting Queries & Safe Transactions) | [Day-19/mysql-employees-lab](./Day-19/mysql-employees-lab) | Completed |
+| **Day 20** | SQL Reporting Lab: E-Commerce DB (10 Queries: `LEFT JOIN + IS NULL`, `HAVING`, Self Join & `UNION`) | [Day-20/ecommerce-reporting-lab](./Day-20/ecommerce-reporting-lab) | Completed |
+
+### Day 20 Overview: E-Commerce Reporting Lab (10 SQL Questions)
+A **Relational Reporting & Join Patterns task** over an e-commerce schema (`categories`, `suppliers`, `products`, `customers`, `employees`, `orders`, `order_items`) verified in H2 `MODE=MySQL` with JUnit 5:
+- **Core Join & Set Operations**: Answers 10 reporting questions including customers with zero orders (`LEFT JOIN` + `IS NULL`), category-wise revenue (`SUM` + `GROUP BY`), high-value categories (`HAVING AVG(...) > 25000`), employee–manager pairs (`SELF JOIN` on `employees`), and unified product/supplier listing (`UNION`).
+- **Additional Insights**: Computes customer lifetime spend (`COALESCE`), unsold SKUs (`Smart Conference Webcam`), top 3 best-selling products, supplier revenue, and city/status order breakdowns.
+- **Verification**: Backed by 6 JUnit 5 tests (`EcommerceReportTest`) and [sample-output.png](./Day-20/ecommerce-reporting-lab/sample-output.png).
 
 ### Day 19 Overview: MySQL Employees & Departments Lab
 A **MySQL Relational Querying & Safe Transaction task** verified via H2 `MODE=MySQL` and JUnit 5:
