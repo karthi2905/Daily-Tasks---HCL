@@ -26,6 +26,14 @@ Repository to track daily learning, assessments, and tasks during the HCL traini
 | **Day 18** | Database Design: Normalisation Workshop (`college_registrations` UNF $\to$ 3NF, ER Diagram & H2 SQL Verification) | [Day-18/normalisation-workshop](./Day-18/normalisation-workshop) | Completed |
 | **Day 19** | MySQL Lab: `employees`/`departments` (30 Rows, 12 Filtering/Sorting Queries & Safe Transactions) | [Day-19/mysql-employees-lab](./Day-19/mysql-employees-lab) | Completed |
 | **Day 20** | SQL Reporting Lab: E-Commerce DB (10 Queries: `LEFT JOIN + IS NULL`, `HAVING`, Self Join & `UNION`) | [Day-20/ecommerce-reporting-lab](./Day-20/ecommerce-reporting-lab) | Completed |
+| **Day 21** | SQL Optimization & Integrity: Constraints Proofs, Composite Index `EXPLAIN`, View & `ON DELETE CASCADE` | [Day-21/ecommerce-constraints-indexing](./Day-21/ecommerce-constraints-indexing) | Completed |
+
+### Day 21 Overview: E-Commerce Constraints, Composite Index (`EXPLAIN`), View & Cascading Deletes
+An **Advanced SQL Integrity & Query Optimization task** extending the Day 20 e-commerce database in H2 `MODE=MySQL`:
+- **Constraint Rejection Proofs**: Enforces and proves rejection of 7 invalid inputs across `PRIMARY KEY`, `UNIQUE`, `NOT NULL`, `CHECK` (price, stock, order status, email format), and `FOREIGN KEY` constraints.
+- **Composite Index `EXPLAIN ANALYZE` Comparison**: Compares query plans across 2,007 orders before and after adding `idx_orders_status_date(status, order_date)`, cutting `scanCount` from **`2008`** (`tableScan`) down to **`13`** (index range scan).
+- **Reporting View & Cascading Deletes**: Creates `vw_category_sales_summary` for fulfilled category revenue and verifies multi-level `ON DELETE CASCADE` (`customers` $\to$ `orders` $\to$ `order_items`).
+- **Verification**: Backed by 4 JUnit 5 tests (`EcommerceConstraintsTest`) and [sample-output.png](./Day-21/ecommerce-constraints-indexing/sample-output.png).
 
 ### Day 20 Overview: E-Commerce Reporting Lab (10 SQL Questions)
 A **Relational Reporting & Join Patterns task** over an e-commerce schema (`categories`, `suppliers`, `products`, `customers`, `employees`, `orders`, `order_items`) verified in H2 `MODE=MySQL` with JUnit 5:
