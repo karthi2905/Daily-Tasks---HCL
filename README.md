@@ -27,6 +27,15 @@ Repository to track daily learning, assessments, and tasks during the HCL traini
 | **Day 19** | MySQL Lab: `employees`/`departments` (30 Rows, 12 Filtering/Sorting Queries & Safe Transactions) | [Day-19/mysql-employees-lab](./Day-19/mysql-employees-lab) | Completed |
 | **Day 20** | SQL Reporting Lab: E-Commerce DB (10 Queries: `LEFT JOIN + IS NULL`, `HAVING`, Self Join & `UNION`) | [Day-20/ecommerce-reporting-lab](./Day-20/ecommerce-reporting-lab) | Completed |
 | **Day 21** | SQL Optimization & Integrity: Constraints Proofs, Composite Index `EXPLAIN`, View & `ON DELETE CASCADE` | [Day-21/ecommerce-constraints-indexing](./Day-21/ecommerce-constraints-indexing) | Completed |
+| **Day 22** | Bank Transfer Lab: `COMMIT`, Forced-Failure `ROLLBACK` & Two-Session Lost Update Fix (`SELECT ... FOR UPDATE`) | [Day-22/bank-transfer-lab](./Day-22/bank-transfer-lab) | Completed |
+
+### Day 22 Overview: Bank Transfer Lab (`COMMIT`, `ROLLBACK` & Two-Session `SELECT ... FOR UPDATE`)
+A **Database Transactions & Concurrency Control lab** implemented with standalone MySQL scripts and multi-session JDBC in H2 `MODE=MySQL`:
+- **Atomic `COMMIT` Transfer**: Debits Account `101` (`10000.00` $\to$ `7500.00`), credits Account `102` (`5000.00` $\to$ `7500.00`), and records a `COMMITTED` row in `transfer_audit` while conserving total bank liquidity (`35000.00`).
+- **Forced Failure `ROLLBACK`**: Simulates a mid-transaction crash after debiting `101` and writing a temporary audit record, proving `conn.rollback()` leaves both balances (`7500.00`) and audit history untouched.
+- **Two-Session Lost Update Reproduction**: Two concurrent `READ COMMITTED` sessions on Account `103` (`10000.00`) both read stale `10000.00` and withdraw `1000.00` and `2000.00`, overwriting the balance to `8000.00` instead of `7000.00`.
+- **Two-Session `SELECT ... FOR UPDATE` Fix**: Acquires an exclusive row lock on Account `104`; Session B blocks (`257 ms`) until Session A commits `9000.00`, then reads `9000.00` and commits the exact `7000.00` balance.
+- **Verification**: Backed by 5 JUnit 5 tests in `BankTransferTest` (`mvn test`) and runnable two-terminal MySQL SQL scripts (`sql/01_schema_and_seed.sql`, `sql/02_commit_and_rollback.sql`, `sql/03_two_sessions_lost_update_and_fix.sql`).
 
 ### Day 21 Overview: E-Commerce Constraints, Composite Index (`EXPLAIN`), View & Cascading Deletes
 An **Advanced SQL Integrity & Query Optimization task** extending the Day 20 e-commerce database in H2 `MODE=MySQL`:
