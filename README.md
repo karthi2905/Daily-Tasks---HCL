@@ -28,6 +28,19 @@ Repository to track daily learning, assessments, and tasks during the HCL traini
 | **Day 20** | SQL Reporting Lab: E-Commerce DB (10 Queries: `LEFT JOIN + IS NULL`, `HAVING`, Self Join & `UNION`) | [Day-20/ecommerce-reporting-lab](./Day-20/ecommerce-reporting-lab) | Completed |
 | **Day 21** | SQL Optimization & Integrity: Constraints Proofs, Composite Index `EXPLAIN`, View & `ON DELETE CASCADE` | [Day-21/ecommerce-constraints-indexing](./Day-21/ecommerce-constraints-indexing) | Completed |
 | **Day 22** | Bank Transfer Lab: `COMMIT`, Forced-Failure `ROLLBACK` & Two-Session Lost Update Fix (`SELECT ... FOR UPDATE`) | [Day-22/bank-transfer-lab](./Day-22/bank-transfer-lab) | Completed |
+| **Day 23** | Copilot Verification Lab: 3 Stream Pipelines & 3 SQL Reports Verified Against Known Answers with Error Log | [Day-23/copilot-streams-sql-lab](./Day-23/copilot-streams-sql-lab) | Completed |
+
+### Day 23 Overview: Copilot Stream Pipelines & SQL Reports Verification Lab
+A **Prompt-to-Code Verification & Error-Logging lab** testing 3 Java Stream pipelines and 3 MySQL/H2 SQL reports generated from written requirements against a deterministic ground-truth dataset (`4` customers, `5` products, `8` stream orders / `6` DB orders):
+- **3 Java Stream Pipelines (`CopilotInitialStreams` $\to$ `VerifiedStreamPipelines`)**:
+  - `SP-1` (Completed Revenue by Category): Logged missing `COMPLETED` filter, flat discount subtraction, and unsorted `HashMap` (`{Electronics=2360.00, ...}`); corrected to `{Electronics=1260.00, Furniture=900.00, Peripherals=200.00}`.
+  - `SP-2` (Latest Completed Order per Customer): Logged 2-arg `Collectors.toMap` throwing `IllegalStateException: Duplicate key CUST-101`; corrected with `BinaryOperator.maxBy` and `TreeMap`.
+  - `SP-3` (Top-2 VIP Avg Order Value, Units $\ge 2$): Logged pre-grouping `quantity >= 2` filter & ascending sort; corrected with post-grouping unit threshold and descending `BigDecimal` sort (`CUST-103=600.00`, `CUST-101=466.67`).
+- **3 SQL Reports (`02_copilot_initial_sql.sql` $\to$ `03_corrected_sql_reports.sql`)**:
+  - `SQL-1` (Customer Lifetime Spend): Logged `INNER JOIN` dropping zero-order `104 Sneha Iyer` and fan-out double-counting order `1001` shipping (`75.00` $\to$ `125.00`); corrected with `order_item_totals` CTE + `LEFT JOIN ... AND status = 'COMPLETED'`.
+  - `SQL-2` (Category Revenue Share %): Logged invalid nested `SUM(SUM(...))`; corrected with `category_sales` CTE + `SUM(net_revenue) OVER ()` (`53.39%`, `38.14%`, `8.47%`).
+  - `SQL-3` (Above-Average Completed Products): Logged aggregate `SUM(...)` in `WHERE`; corrected with `product_sales` CTE comparing against `AVG(product_revenue)` (`590.00` $\to$ `Laptop Pro 15`, `Ergo Chair`).
+- **Verification**: Backed by 6 JUnit 5 tests (`CopilotVerificationTest`, `mvn test`) and [sample-output.png](./Day-23/copilot-streams-sql-lab/sample-output.png).
 
 ### Day 22 Overview: Bank Transfer Lab (`COMMIT`, `ROLLBACK` & Two-Session `SELECT ... FOR UPDATE`)
 A **Database Transactions & Concurrency Control lab** implemented with standalone MySQL scripts and multi-session JDBC in H2 `MODE=MySQL`:
