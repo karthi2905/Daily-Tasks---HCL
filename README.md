@@ -29,6 +29,14 @@ Repository to track daily learning, assessments, and tasks during the HCL traini
 | **Day 21** | SQL Optimization & Integrity: Constraints Proofs, Composite Index `EXPLAIN`, View & `ON DELETE CASCADE` | [Day-21/ecommerce-constraints-indexing](./Day-21/ecommerce-constraints-indexing) | Completed |
 | **Day 22** | Bank Transfer Lab: `COMMIT`, Forced-Failure `ROLLBACK` & Two-Session Lost Update Fix (`SELECT ... FOR UPDATE`) | [Day-22/bank-transfer-lab](./Day-22/bank-transfer-lab) | Completed |
 | **Day 23** | Copilot Verification Lab: 3 Stream Pipelines & 3 SQL Reports Verified Against Known Answers with Error Log | [Day-23/copilot-streams-sql-lab](./Day-23/copilot-streams-sql-lab) | Completed |
+| **Day 25** | Notification Lab: Constructor DI (`@Primary`, `@Qualifier`), Bean Lifecycle Log & Singleton vs. Prototype Identity Hash Codes | [Day-25/notification-lab](./Day-25/notification-lab) | Completed |
+
+### Day 25 Overview: Notification Lab (Constructor DI, `@Primary`, `@Qualifier`, Lifecycle & Scopes)
+A **Spring Boot IoC & Bean Lifecycle lab** implementing `NotificationSender` (`EmailNotificationSender` and `SmsNotificationSender`) with constructor injection, scope identity proofs, and ordered lifecycle auditing:
+- **Constructor Injection (`@Primary` & `@Qualifier`)**: `NotificationDispatcherService` receives `EmailNotificationSender` by default via `@Primary` and `SmsNotificationSender` explicitly via `@Qualifier("smsSender")`.
+- **Singleton vs. Prototype Identity (`System.identityHashCode`)**: `SingletonAuditTracker` returns the exact same reference and `System.identityHashCode` across 3 context lookups (`true`), whereas `@Scope("prototype")` `PrototypeDispatchTicket` creates 3 distinct objects with unique `System.identityHashCode` values (`true`).
+- **Full Bean Lifecycle Audit (`LifecycleAuditLog` + `BeanPostProcessor`)**: Logs and verifies `Constructor` $\to$ `BeanNameAware` $\to$ `BeanPostProcessor.beforeInit` $\to$ `@PostConstruct` $\to$ `InitializingBean.afterPropertiesSet` $\to$ `BeanPostProcessor.afterInit`, plus `@PreDestroy` $\to$ `DisposableBean.destroy` on singleton shutdown (confirming prototype beans do not trigger container `@PreDestroy`).
+- **Verification**: Backed by 3 JUnit 5 tests (`NotificationLabTest`, `mvn test`) and [sample-output.png](./Day-25/notification-lab/sample-output.png).
 
 ### Day 23 Overview: Copilot Stream Pipelines & SQL Reports Verification Lab
 A **Prompt-to-Code Verification & Error-Logging lab** testing 3 Java Stream pipelines and 3 MySQL/H2 SQL reports generated from written requirements against a deterministic ground-truth dataset (`4` customers, `5` products, `8` stream orders / `6` DB orders):
