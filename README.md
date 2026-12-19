@@ -30,6 +30,35 @@ Repository to track daily learning, assessments, and tasks during the HCL traini
 | **Day 22** | Bank Transfer Lab: `COMMIT`, Forced-Failure `ROLLBACK` & Two-Session Lost Update Fix (`SELECT ... FOR UPDATE`) | [Day-22/bank-transfer-lab](./Day-22/bank-transfer-lab) | Completed |
 | **Day 23** | Copilot Verification Lab: 3 Stream Pipelines & 3 SQL Reports Verified Against Known Answers with Error Log | [Day-23/copilot-streams-sql-lab](./Day-23/copilot-streams-sql-lab) | Completed |
 | **Day 25** | Notification Lab: Constructor DI (`@Primary`, `@Qualifier`), Bean Lifecycle Log & Singleton vs. Prototype Identity Hash Codes | [Day-25/notification-lab](./Day-25/notification-lab) | Completed |
+| **Day 26** | Spring Boot Config Lab: Web + Actuator, `@ConfigurationProperties`, `dev`/`prod` Profiles & `--debug` Auto-Config Report | [Day-26/actuator-profiles-lab](./Day-26/actuator-profiles-lab) | Completed |
+| **Day 27** | API Design Review: School Library REST API Spec & Critique/Fixes for 10 Bad Endpoints (`GET /deleteBook?id=5`, etc.) | [Day-27/library-api-design-review](./Day-27/library-api-design-review) | Completed |
+| **Day 28** | Books REST API: In-Memory CRUD, Query-Param Search, `201 + Location`, `204` Delete & Postman Collection | [Day-28/books-api-crud](./Day-28/books-api-crud) | Completed |
+| **Day 29** | Books API Extended: JSON/XML `Accept` Content Negotiation, `PATCH` Partial Update & Nested `/authors/{id}/books` | [Day-29/books-api-xml-patch-nested](./Day-29/books-api-xml-patch-nested) | Completed |
+| **Day 30** | Books API Validation: Bean Validation DTOs, Custom `@ValidIsbn` (ISBN-10/13) & Global `ProblemDetail` Field Errors | [Day-30/books-api-validation-problem-detail](./Day-30/books-api-validation-problem-detail) | Completed |
+
+### Day 30 Overview: Books API Validation (`@ValidIsbn` & RFC 9457 `ProblemDetail`)
+A **Spring Boot Validation & Error Handling lab** adding Bean Validation to Books DTOs (`BookCreateRequest`, `BookPatchRequest`):
+- **Custom `@ValidIsbn` Constraint**: Validates hyphenated or compact **ISBN-10** (mod-11, including trailing `X`) and **ISBN-13** (mod-10) check digits via `IsbnValidator`.
+- **Global `ProblemDetail` Handler (`@RestControllerAdvice`)**: Catches `MethodArgumentNotValidException` and returns `400 Bad Request` (`application/problem+json`) with `title`, `type`, `instance`, `timestamp`, and a sorted `errors` list (`field`, `rejectedValue`, `message`), plus `404` `ProblemDetail` for missing IDs.
+- **Verification**: Backed by 5 JUnit 5 tests (`BookValidationControllerTest` + `IsbnValidatorTest`) and [sample-output.png](./Day-30/books-api-validation-problem-detail/sample-output.png).
+
+### Day 29 Overview: Books API Extended (JSON/XML `Accept`, `PATCH` & Nested `/authors/{id}/books`)
+Extends the Books API with content negotiation, partial updates, and hierarchical routes:
+- **JSON & XML via `Accept` Header**: Adds `jackson-dataformat-xml` + `@JacksonXmlRootElement` so `Accept: application/json` and `Accept: application/xml` return matching payloads.
+- **`PATCH /books/{id}` Partial Update**: Applies only non-null fields (`PatchBookRequest`) while preserving untouched attributes.
+- **Nested `/authors/{id}/books`**: Supports `GET /authors/{id}/books` and `POST /authors/{id}/books` (`201 Created` + `Location`, `404` for unknown author).
+- **Verification**: Backed by 3 JUnit 5 tests (`BooksExtendedApiTest`) and [sample-output.png](./Day-29/books-api-xml-patch-nested/sample-output.png).
+
+### Day 28 Overview: Books REST API (In-Memory CRUD, Search, `201 + Location` & `204`)
+Implements a `ConcurrentHashMap`-backed Books REST API:
+- **CRUD & Search**: `GET /api/books?title=&author=&genre=&available=`, `GET /api/books/{id}`, `POST /api/books` (`201 Created` + `Location`), `PUT /api/books/{id}`, and `DELETE /api/books/{id}` (`204 No Content`, `404` on subsequent `GET`).
+- **Postman Collection & Verification**: Includes [`Day-28-Books-API.postman_collection.json`](./Day-28/books-api-crud/postman/Day-28-Books-API.postman_collection.json), 2 `MockMvc` tests (`BookControllerTest`), and [sample-output.png](./Day-28/books-api-crud/sample-output.png).
+
+### Day 27 Overview: School Library REST API Design Review
+Designs a 5-resource School Library REST API (`/books`, `/authors/{id}/books`, `/students`, `/loans`, `/fines`) in [`school-library-api-spec.md`](./Day-27/library-api-design-review/docs/school-library-api-spec.md) and critiques/fixes 10 anti-pattern endpoints (including `GET /deleteBook?id=5` $\to$ `DELETE /api/v1/books/5`) in [`bad-endpoints-critique.md`](./Day-27/library-api-design-review/docs/bad-endpoints-critique.md), backed by automated REST lint checks (`ApiDesignReviewTest`) and [sample-output.png](./Day-27/library-api-design-review/sample-output.png).
+
+### Day 26 Overview: Spring Boot Web, Actuator, `@ConfigurationProperties` & Profiles (`--debug`)
+Builds a Spring Boot Web + Actuator app externalising 3 settings (`appName`, `maxBooksPerLoan`, `auditEnabled`) via `@ConfigurationProperties(prefix = "library.platform")`, switching between `dev` and `prod` profiles, exposing `/actuator/health`, `/actuator/info`, and `/actuator/conditions`, and capturing the `--debug` `CONDITIONS EVALUATION REPORT` in [`autoconfig-debug-report.txt`](./Day-26/actuator-profiles-lab/evidence/autoconfig-debug-report.txt) alongside 2 JUnit 5 tests (`ActuatorProfilesTest`) and [sample-output.png](./Day-26/actuator-profiles-lab/sample-output.png).
 
 ### Day 25 Overview: Notification Lab (Constructor DI, `@Primary`, `@Qualifier`, Lifecycle & Scopes)
 A **Spring Boot IoC & Bean Lifecycle lab** implementing `NotificationSender` (`EmailNotificationSender` and `SmsNotificationSender`) with constructor injection, scope identity proofs, and ordered lifecycle auditing:

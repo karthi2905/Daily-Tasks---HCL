@@ -1,0 +1,38 @@
+spring:
+  application:
+    name: actuator-profiles-lab
+  main:
+    banner-mode: off
+    log-startup-info: false
+  profiles:
+    default: dev
+
+server:
+  port: 0
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info,conditions,env
+  endpoint:
+    health:
+      show-details: always
+  info:
+    env:
+      enabled: true
+
+info:
+  app:
+    name: TechNova Library Platform
+    day: 26
+
+logging:
+  level:
+    root: WARN
+
+library:
+  platform:
+    app-name: TechNova Library (Base)
+    max-books-per-loan: 3
+    audit-enabled: false

@@ -1,0 +1,5 @@
+library:
+  platform:
+    app-name: TechNova Library [DEV Sandbox]
+    max-books-per-loan: 10
+    audit-enabled: false

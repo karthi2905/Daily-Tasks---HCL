@@ -1,0 +1,5 @@
+library:
+  platform:
+    app-name: TechNova Library [PROD Enterprise]
+    max-books-per-loan: 5
+    audit-enabled: true

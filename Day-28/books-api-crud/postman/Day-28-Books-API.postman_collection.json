@@ -1,0 +1,51 @@
+{
+  "info": {
+    "name": "Day 28 - Books API CRUD & Search",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    { "key": "baseUrl", "value": "http://localhost:8080" }
+  ],
+  "item": [
+    {
+      "name": "List All Books",
+      "request": { "method": "GET", "url": "{{baseUrl}}/api/books" }
+    },
+    {
+      "name": "Search Books by Genre & Availability",
+      "request": { "method": "GET", "url": "{{baseUrl}}/api/books?genre=Software&available=true" }
+    },
+    {
+      "name": "Create Book (201 + Location)",
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"title\": \"Designing Data-Intensive Applications\",\n  \"author\": \"Martin Kleppmann\",\n  \"genre\": \"Systems\",\n  \"publishedYear\": 2017,\n  \"available\": true\n}"
+        },
+        "url": "{{baseUrl}}/api/books"
+      }
+    },
+    {
+      "name": "Get Book By ID",
+      "request": { "method": "GET", "url": "{{baseUrl}}/api/books/1" }
+    },
+    {
+      "name": "Update Book (PUT)",
+      "request": {
+        "method": "PUT",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"title\": \"Effective Java (3rd Ed.)\",\n  \"author\": \"Joshua Bloch\",\n  \"genre\": \"Software\",\n  \"publishedYear\": 2018,\n  \"available\": false\n}"
+        },
+        "url": "{{baseUrl}}/api/books/1"
+      }
+    },
+    {
+      "name": "Delete Book (204 No Content)",
+      "request": { "method": "DELETE", "url": "{{baseUrl}}/api/books/6" }
+    }
+  ]
+}
