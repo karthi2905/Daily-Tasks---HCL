@@ -35,6 +35,10 @@ Repository to track daily learning, assessments, and tasks during the HCL traini
 | **Day 28** | Books REST API: In-Memory CRUD, Query-Param Search, `201 + Location`, `204` Delete & Postman Collection | [Day-28/books-api-crud](./Day-28/books-api-crud) | Completed |
 | **Day 29** | Books API Extended: JSON/XML `Accept` Content Negotiation, `PATCH` Partial Update & Nested `/authors/{id}/books` | [Day-29/books-api-xml-patch-nested](./Day-29/books-api-xml-patch-nested) | Completed |
 | **Day 30** | Books API Validation: Bean Validation DTOs, Custom `@ValidIsbn` (ISBN-10/13) & Global `ProblemDetail` Field Errors | [Day-30/books-api-validation-problem-detail](./Day-30/books-api-validation-problem-detail) | Completed |
+| **Day 31** | Books API Validation & Error Handling: DTO Bean Validation, Custom `@ValidIsbn` & Global `ProblemDetail` Field Errors | [Day-31/books-api-validation-problem-detail](./Day-31/books-api-validation-problem-detail) | Completed |
+
+### Day 31 Overview: Books API Validation, Custom `@ValidIsbn` & `ProblemDetail`
+Implements full DTO Bean Validation (`@NotBlank`, `@Size`, `@Min`, `@Max`, `@NotNull`), custom **`@ValidIsbn`** (`IsbnValidator` checking **ISBN-10** mod-11 including `X` and **ISBN-13** mod-10), and `@RestControllerAdvice` (`GlobalExceptionHandler`) returning RFC 9457 **`ProblemDetail`** (`application/problem+json`) with a sorted `errors` field list across `POST`, `PUT`, `PATCH`, `GET`, and `DELETE`, backed by 5 JUnit 5 tests (`BookValidationControllerTest` + `IsbnValidatorTest`) and [sample-output.png](./Day-31/books-api-validation-problem-detail/sample-output.png).
 
 ### Day 30 Overview: Books API Validation (`@ValidIsbn` & RFC 9457 `ProblemDetail`)
 A **Spring Boot Validation & Error Handling lab** adding Bean Validation to Books DTOs (`BookCreateRequest`, `BookPatchRequest`):
