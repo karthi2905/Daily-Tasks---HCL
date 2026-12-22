@@ -1,0 +1,678 @@
+{
+  "openapi" : "3.0.1",
+  "info" : {
+    "title" : "TechNova Books Catalog API",
+    "description" : "RESTful Books API documented with OpenAPI 3.0 / Swagger UI, featuring field descriptions, realistic request/response examples, ISBN validation, and RFC 9457 ProblemDetail error schemas.",
+    "contact" : {
+      "name" : "TechNova API Team",
+      "email" : "api-support@technova.com"
+    },
+    "license" : {
+      "name" : "Apache 2.0",
+      "url" : "https://www.apache.org/licenses/LICENSE-2.0"
+    },
+    "version" : "1.0.0"
+  },
+  "servers" : [ {
+    "url" : "http://localhost:8080",
+    "description" : "Local Development Server"
+  } ],
+  "tags" : [ {
+    "name" : "Books",
+    "description" : "CRUD, filtering, and ISBN-validated operations on the Books catalog"
+  } ],
+  "paths" : {
+    "/api/books/{id}" : {
+      "get" : {
+        "tags" : [ "Books" ],
+        "summary" : "Get book by ID",
+        "description" : "Fetches a single book resource by its unique numeric ID.",
+        "operationId" : "getBookById",
+        "parameters" : [ {
+          "name" : "id",
+          "in" : "path",
+          "description" : "Book ID",
+          "required" : true,
+          "schema" : {
+            "type" : "integer",
+            "format" : "int64"
+          },
+          "example" : 1
+        } ],
+        "responses" : {
+          "404" : {
+            "description" : "Book ID not found",
+            "content" : {
+              "application/problem+json" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/ProblemDetailResponse"
+                },
+                "examples" : {
+                  "BookNotFound" : {
+                    "description" : "BookNotFound",
+                    "value" : {
+                      "type" : "https://api.technova.com/errors/not-found",
+                      "title" : "Book Not Found",
+                      "status" : 404,
+                      "detail" : "Book with id 999 was not found",
+                      "instance" : "/api/books/999",
+                      "timestamp" : "2026-12-22T09:00:00Z"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "200" : {
+            "description" : "Book found",
+            "content" : {
+              "application/json" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/Book"
+                },
+                "examples" : {
+                  "EffectiveJava" : {
+                    "description" : "EffectiveJava",
+                    "value" : {
+                      "id" : 1,
+                      "isbn" : "978-0-13-468599-1",
+                      "title" : "Effective Java",
+                      "author" : "Joshua Bloch",
+                      "genre" : "Software",
+                      "publishedYear" : 2018,
+                      "available" : true
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "put" : {
+        "tags" : [ "Books" ],
+        "summary" : "Replace an existing book",
+        "description" : "Fully replaces all fields of an existing book after validating the DTO and ISBN uniqueness.",
+        "operationId" : "replaceBook",
+        "parameters" : [ {
+          "name" : "id",
+          "in" : "path",
+          "description" : "Book ID to replace",
+          "required" : true,
+          "schema" : {
+            "type" : "integer",
+            "format" : "int64"
+          },
+          "example" : 1
+        } ],
+        "requestBody" : {
+          "content" : {
+            "application/json" : {
+              "schema" : {
+                "$ref" : "#/components/schemas/BookCreateRequest"
+              }
+            }
+          },
+          "required" : true
+        },
+        "responses" : {
+          "409" : {
+            "description" : "Duplicate ISBN conflict",
+            "content" : {
+              "application/problem+json" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/ProblemDetailResponse"
+                },
+                "examples" : {
+                  "DuplicateIsbn" : {
+                    "description" : "DuplicateIsbn",
+                    "value" : {
+                      "type" : "https://api.technova.com/errors/duplicate-isbn",
+                      "title" : "Duplicate ISBN",
+                      "status" : 409,
+                      "detail" : "A book with ISBN 978-0-13-468599-1 already exists",
+                      "instance" : "/api/books",
+                      "timestamp" : "2026-12-22T09:00:00Z"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "200" : {
+            "description" : "Book updated",
+            "content" : {
+              "application/json" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/Book"
+                }
+              }
+            }
+          },
+          "404" : {
+            "description" : "Book ID not found",
+            "content" : {
+              "application/problem+json" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/ProblemDetailResponse"
+                },
+                "examples" : {
+                  "BookNotFound" : {
+                    "description" : "BookNotFound",
+                    "value" : {
+                      "type" : "https://api.technova.com/errors/not-found",
+                      "title" : "Book Not Found",
+                      "status" : 404,
+                      "detail" : "Book with id 999 was not found",
+                      "instance" : "/api/books/999",
+                      "timestamp" : "2026-12-22T09:00:00Z"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "400" : {
+            "description" : "Validation error",
+            "content" : {
+              "application/problem+json" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/ProblemDetailResponse"
+                },
+                "examples" : {
+                  "ValidationError" : {
+                    "description" : "ValidationError",
+                    "value" : {
+                      "type" : "https://api.technova.com/errors/validation",
+                      "title" : "Validation Failed",
+                      "status" : 400,
+                      "detail" : "Request validation failed for 2 field(s)",
+                      "instance" : "/api/books",
+                      "timestamp" : "2026-12-22T09:00:00Z",
+                      "errors" : [ {
+                        "field" : "isbn",
+                        "rejectedValue" : "978-0-13-468599-9",
+                        "message" : "Invalid ISBN: must be a valid ISBN-10 or ISBN-13 check digit"
+                      } ]
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "delete" : {
+        "tags" : [ "Books" ],
+        "summary" : "Delete a book",
+        "description" : "Removes a book from the catalog by ID and returns 204 No Content.",
+        "operationId" : "deleteBook",
+        "parameters" : [ {
+          "name" : "id",
+          "in" : "path",
+          "description" : "Book ID to delete",
+          "required" : true,
+          "schema" : {
+            "type" : "integer",
+            "format" : "int64"
+          },
+          "example" : 2
+        } ],
+        "responses" : {
+          "204" : {
+            "description" : "Book deleted"
+          },
+          "404" : {
+            "description" : "Book ID not found",
+            "content" : {
+              "application/problem+json" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/ProblemDetailResponse"
+                },
+                "examples" : {
+                  "BookNotFound" : {
+                    "description" : "BookNotFound",
+                    "value" : {
+                      "type" : "https://api.technova.com/errors/not-found",
+                      "title" : "Book Not Found",
+                      "status" : 404,
+                      "detail" : "Book with id 999 was not found",
+                      "instance" : "/api/books/999",
+                      "timestamp" : "2026-12-22T09:00:00Z"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "patch" : {
+        "tags" : [ "Books" ],
+        "summary" : "Partially update a book",
+        "description" : "Updates only non-null fields provided in BookPatchRequest while leaving other properties unchanged.",
+        "operationId" : "patchBook",
+        "parameters" : [ {
+          "name" : "id",
+          "in" : "path",
+          "description" : "Book ID to patch",
+          "required" : true,
+          "schema" : {
+            "type" : "integer",
+            "format" : "int64"
+          },
+          "example" : 1
+        } ],
+        "requestBody" : {
+          "content" : {
+            "application/json" : {
+              "schema" : {
+                "$ref" : "#/components/schemas/BookPatchRequest"
+              }
+            }
+          },
+          "required" : true
+        },
+        "responses" : {
+          "200" : {
+            "description" : "Book patched",
+            "content" : {
+              "application/json" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/Book"
+                }
+              }
+            }
+          },
+          "404" : {
+            "description" : "Book ID not found",
+            "content" : {
+              "application/problem+json" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/ProblemDetailResponse"
+                },
+                "examples" : {
+                  "BookNotFound" : {
+                    "description" : "BookNotFound",
+                    "value" : {
+                      "type" : "https://api.technova.com/errors/not-found",
+                      "title" : "Book Not Found",
+                      "status" : 404,
+                      "detail" : "Book with id 999 was not found",
+                      "instance" : "/api/books/999",
+                      "timestamp" : "2026-12-22T09:00:00Z"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "400" : {
+            "description" : "Validation error",
+            "content" : {
+              "application/problem+json" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/ProblemDetailResponse"
+                },
+                "examples" : {
+                  "ValidationError" : {
+                    "description" : "ValidationError",
+                    "value" : {
+                      "type" : "https://api.technova.com/errors/validation",
+                      "title" : "Validation Failed",
+                      "status" : 400,
+                      "detail" : "Request validation failed for 2 field(s)",
+                      "instance" : "/api/books",
+                      "timestamp" : "2026-12-22T09:00:00Z",
+                      "errors" : [ {
+                        "field" : "isbn",
+                        "rejectedValue" : "978-0-13-468599-9",
+                        "message" : "Invalid ISBN: must be a valid ISBN-10 or ISBN-13 check digit"
+                      } ]
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/books" : {
+      "get" : {
+        "tags" : [ "Books" ],
+        "summary" : "List or filter books",
+        "description" : "Returns all books in the catalog, optionally filtered by genre and availability.",
+        "operationId" : "listBooks",
+        "parameters" : [ {
+          "name" : "genre",
+          "in" : "query",
+          "description" : "Optional genre filter (case-insensitive)",
+          "required" : false,
+          "schema" : {
+            "type" : "string"
+          },
+          "example" : "Software"
+        }, {
+          "name" : "available",
+          "in" : "query",
+          "description" : "Optional availability filter",
+          "required" : false,
+          "schema" : {
+            "type" : "boolean"
+          },
+          "example" : true
+        } ],
+        "responses" : {
+          "200" : {
+            "description" : "Matching books returned",
+            "content" : {
+              "application/json" : {
+                "schema" : {
+                  "type" : "array",
+                  "items" : {
+                    "$ref" : "#/components/schemas/Book"
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "post" : {
+        "tags" : [ "Books" ],
+        "summary" : "Create a new book",
+        "description" : "Validates DTO fields and ISBN checksum, persists the book in memory, and returns 201 Created with a Location header.",
+        "operationId" : "createBook",
+        "requestBody" : {
+          "content" : {
+            "application/json" : {
+              "schema" : {
+                "$ref" : "#/components/schemas/BookCreateRequest"
+              }
+            }
+          },
+          "required" : true
+        },
+        "responses" : {
+          "201" : {
+            "description" : "Book created successfully",
+            "headers" : {
+              "Location" : {
+                "description" : "URI of the newly created book",
+                "style" : "simple",
+                "schema" : {
+                  "type" : "string",
+                  "example" : "http://localhost:8080/api/books/3"
+                }
+              }
+            },
+            "content" : {
+              "application/json" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/Book"
+                }
+              }
+            }
+          },
+          "400" : {
+            "description" : "Validation failed for one or more fields",
+            "content" : {
+              "application/problem+json" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/ProblemDetailResponse"
+                },
+                "examples" : {
+                  "ValidationError" : {
+                    "description" : "ValidationError",
+                    "value" : {
+                      "type" : "https://api.technova.com/errors/validation",
+                      "title" : "Validation Failed",
+                      "status" : 400,
+                      "detail" : "Request validation failed for 2 field(s)",
+                      "instance" : "/api/books",
+                      "timestamp" : "2026-12-22T09:00:00Z",
+                      "errors" : [ {
+                        "field" : "isbn",
+                        "rejectedValue" : "978-0-13-468599-9",
+                        "message" : "Invalid ISBN: must be a valid ISBN-10 or ISBN-13 check digit"
+                      } ]
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "409" : {
+            "description" : "Book with the same ISBN already exists",
+            "content" : {
+              "application/problem+json" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/ProblemDetailResponse"
+                },
+                "examples" : {
+                  "DuplicateIsbn" : {
+                    "description" : "DuplicateIsbn",
+                    "value" : {
+                      "type" : "https://api.technova.com/errors/duplicate-isbn",
+                      "title" : "Duplicate ISBN",
+                      "status" : 409,
+                      "detail" : "A book with ISBN 978-0-13-468599-1 already exists",
+                      "instance" : "/api/books",
+                      "timestamp" : "2026-12-22T09:00:00Z"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "components" : {
+    "schemas" : {
+      "BookCreateRequest" : {
+        "required" : [ "author", "available", "genre", "isbn", "publishedYear", "title" ],
+        "type" : "object",
+        "properties" : {
+          "isbn" : {
+            "type" : "string",
+            "description" : "Valid ISBN-10 or ISBN-13 check-digit string",
+            "example" : "978-1-449-37332-0"
+          },
+          "title" : {
+            "maxLength" : 120,
+            "minLength" : 2,
+            "type" : "string",
+            "description" : "Book title (2 to 120 characters)",
+            "example" : "Designing Data-Intensive Applications"
+          },
+          "author" : {
+            "maxLength" : 80,
+            "minLength" : 2,
+            "type" : "string",
+            "description" : "Author full name (2 to 80 characters)",
+            "example" : "Martin Kleppmann"
+          },
+          "genre" : {
+            "type" : "string",
+            "description" : "Subject genre",
+            "example" : "Systems"
+          },
+          "publishedYear" : {
+            "maximum" : 2030,
+            "minimum" : 1450,
+            "type" : "integer",
+            "description" : "Publication year (1450..2030)",
+            "format" : "int32",
+            "example" : 2017
+          },
+          "available" : {
+            "type" : "boolean",
+            "description" : "Availability flag",
+            "example" : true
+          }
+        },
+        "description" : "Payload required to create or replace a book in the catalog"
+      },
+      "FieldErrorItem" : {
+        "type" : "object",
+        "properties" : {
+          "field" : {
+            "type" : "string",
+            "description" : "Name of the invalid request field",
+            "example" : "isbn"
+          },
+          "rejectedValue" : {
+            "type" : "object",
+            "description" : "Rejected input value",
+            "example" : "978-0-13-468599-9"
+          },
+          "message" : {
+            "type" : "string",
+            "description" : "Validation failure reason",
+            "example" : "Invalid ISBN: must be a valid ISBN-10 or ISBN-13 check digit"
+          }
+        },
+        "description" : "Field-level validation failure item"
+      },
+      "ProblemDetailResponse" : {
+        "type" : "object",
+        "properties" : {
+          "type" : {
+            "type" : "string",
+            "description" : "URI reference identifying the problem type",
+            "example" : "https://api.technova.com/errors/validation"
+          },
+          "title" : {
+            "type" : "string",
+            "description" : "Short human-readable summary of the problem",
+            "example" : "Validation Failed"
+          },
+          "status" : {
+            "type" : "integer",
+            "description" : "HTTP status code",
+            "format" : "int32",
+            "example" : 400
+          },
+          "detail" : {
+            "type" : "string",
+            "description" : "Detailed explanation of the error",
+            "example" : "Request validation failed for 2 field(s)"
+          },
+          "instance" : {
+            "type" : "string",
+            "description" : "Request path where the error occurred",
+            "example" : "/api/books"
+          },
+          "timestamp" : {
+            "type" : "string",
+            "description" : "ISO-8601 UTC timestamp",
+            "example" : "2026-12-22T09:00:00Z"
+          },
+          "errors" : {
+            "type" : "array",
+            "description" : "Optional list of field-level validation errors",
+            "items" : {
+              "$ref" : "#/components/schemas/FieldErrorItem"
+            }
+          }
+        },
+        "description" : "RFC 9457 ProblemDetail error response returned by GlobalExceptionHandler"
+      },
+      "Book" : {
+        "type" : "object",
+        "properties" : {
+          "id" : {
+            "type" : "integer",
+            "description" : "Unique numeric identifier assigned to the book",
+            "format" : "int64",
+            "example" : 1
+          },
+          "isbn" : {
+            "type" : "string",
+            "description" : "Validated ISBN-10 or ISBN-13 identifier",
+            "example" : "978-0-13-468599-1"
+          },
+          "title" : {
+            "type" : "string",
+            "description" : "Full title of the book",
+            "example" : "Effective Java"
+          },
+          "author" : {
+            "type" : "string",
+            "description" : "Primary author name",
+            "example" : "Joshua Bloch"
+          },
+          "genre" : {
+            "type" : "string",
+            "description" : "Book category or genre",
+            "example" : "Software"
+          },
+          "publishedYear" : {
+            "type" : "integer",
+            "description" : "Four-digit publication year",
+            "format" : "int32",
+            "example" : 2018
+          },
+          "available" : {
+            "type" : "boolean",
+            "description" : "Whether at least one copy is available for checkout",
+            "example" : true
+          }
+        },
+        "description" : "Book resource returned by the Books Catalog API"
+      },
+      "BookPatchRequest" : {
+        "type" : "object",
+        "properties" : {
+          "isbn" : {
+            "type" : "string",
+            "description" : "Updated ISBN-10 or ISBN-13",
+            "nullable" : true,
+            "example" : "978-0-13-468599-1"
+          },
+          "title" : {
+            "maxLength" : 120,
+            "minLength" : 2,
+            "type" : "string",
+            "description" : "Updated book title",
+            "nullable" : true,
+            "example" : "Effective Java (3rd Edition)"
+          },
+          "author" : {
+            "maxLength" : 80,
+            "minLength" : 2,
+            "type" : "string",
+            "description" : "Updated author name",
+            "nullable" : true,
+            "example" : "Joshua Bloch"
+          },
+          "genre" : {
+            "type" : "string",
+            "description" : "Updated genre",
+            "nullable" : true,
+            "example" : "Software"
+          },
+          "publishedYear" : {
+            "maximum" : 2030,
+            "minimum" : 1450,
+            "type" : "integer",
+            "description" : "Updated publication year",
+            "format" : "int32",
+            "nullable" : true,
+            "example" : 2018
+          },
+          "available" : {
+            "type" : "boolean",
+            "description" : "Updated availability status",
+            "nullable" : true,
+            "example" : false
+          }
+        },
+        "description" : "Optional fields to partially update an existing book"
+      }
+    }
+  }
+}
