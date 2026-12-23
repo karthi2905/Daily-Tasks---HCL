@@ -37,6 +37,14 @@ Repository to track daily learning, assessments, and tasks during the HCL traini
 | **Day 30** | Books API Validation: Bean Validation DTOs, Custom `@ValidIsbn` (ISBN-10/13) & Global `ProblemDetail` Field Errors | [Day-30/books-api-validation-problem-detail](./Day-30/books-api-validation-problem-detail) | Completed |
 | **Day 31** | Books API Swagger & OpenAPI: SpringDoc Swagger UI with Descriptions, Examples & Error Responses + `openapi.json` CLI Validation | [Day-31/books-api-swagger-openapi](./Day-31/books-api-swagger-openapi) | Completed |
 | **Day 32** | Books API MySQL Persistence: JPA Entity, `BookRepository` (`findByAuthorContainingIgnoreCase`, `@Query`), MySQL 8 Config & Flyway Migrations | [Day-32/books-api-mysql-flyway](./Day-32/books-api-mysql-flyway) | Completed |
+| **Day 33** | Books API JPA Deep Dive: Author $\leftrightarrow$ Book Relations, `Pageable` Sorting, N+1 `JOIN FETCH` Fix, `@Transactional` Borrow Rollback & `@Version` Conflict | [Day-33/books-api-jpa-relations-locking](./Day-33/books-api-jpa-relations-locking) | Completed |
+
+### Day 33 Overview: Author–Book Relations, Pagination, N+1 Fetch Join, Transactional Borrow & `@Version`
+Extends the Flyway/MySQL Books API in [`Day-33/books-api-jpa-relations-locking`](./Day-33/books-api-jpa-relations-locking):
+- **Author $\leftrightarrow$ Book Bidirectional Mapping (`@OneToMany` / `@ManyToOne`)**: `Author` (`authors`) $\leftrightarrow$ `Book` (`books` with lazy `author_id` FK and `@Version`) plus `borrow_records` managed via Flyway `V1`/`V2`.
+- **Pagination, Sorting & N+1 Fix**: `GET /api/books?page=0&size=3&sort=title,asc` uses `JOIN FETCH b.author` + explicit `countQuery`; Hibernate `Statistics` proves N+1 SQL statements collapse down to **1 single query** with `JOIN FETCH`.
+- **Transactional `borrow()` & `@Version` Optimistic Locking**: `@Transactional borrowBook(...)` decrements `available_copies` and writes a `BorrowRecord`, rolling back both tables atomically on failure (`BorrowProcessingException`); concurrent detached/versioned updates trigger `ObjectOptimisticLockingFailureException` (`409 Conflict` `ProblemDetail`).
+- **Verification**: Backed by 5 JUnit 5 + `MockMvc` tests (`BooksDay33Test`, `mvn test`) and [sample-output.png](./Day-33/books-api-jpa-relations-locking/sample-output.png).
 
 ### Day 32 Overview: Books API Connected to MySQL (JPA, Derived Queries, `@Query` & Flyway)
 Connects the Books REST API to MySQL using Spring Data JPA and versioned Flyway migrations (`V1__create_books_table.sql`, `V2__seed_books.sql`) validated via `spring.jpa.hibernate.ddl-auto=validate`:
